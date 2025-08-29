@@ -1,0 +1,61 @@
+# Visual Studio
+.vs/
+.vspscc
+*.suo
+*.user
+*.pdb
+*.suo
+*.psess
+.cache
+.asset.json
+.user
+.suo
+.psess
+
+# Binaries and build artifacts
+[Bb]in/
+[Oo]bj/
+
+# Azure
+*.publishsettings
+*.azurePubxml
+*.sublime-project
+*.sublime-workspace
+
+# User-specific files
+_ReSharper.*/
+.idea/
+
+# Package manager files
+packages/
+*.nupkg
+*.nupkg.sha512
+*.json.sha512
+*.zip
+*.zip.sha512
+*.tar
+*.tar.gz
+*.tar.gz.sha512
+*.gz
+*.gz.sha512
+
+# Source control files
+.git/
+.gitignore
+.gitattributes
+*.orig
+*.rej
+*.bak
+
+# Misc
+*.log
+*.tmp
+*.temp
+*.swp
+*.bak
+*.old
+
+# AppSettings (for secrets)
+appsettings.Development.json
+appsettings.Production.json
+appsettings.json
