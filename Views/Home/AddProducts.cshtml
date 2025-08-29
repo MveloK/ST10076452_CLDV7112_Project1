@@ -1,0 +1,47 @@
+﻿@model CLDV7112_Proj1_ST10076452.Models.ProductEntity
+
+@{
+    ViewData["Title"] = "Add Product";
+}
+
+<h2>Add Product</h2>
+
+<form asp-action="AddProducts" method="post" enctype="multipart/form-data">
+    @Html.AntiForgeryToken()
+
+    <div class="form-group mb-3">
+        <label asp-for="ProductName"></label>
+        <input asp-for="ProductName" class="form-control" required />
+        <span asp-validation-for="ProductName" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="ProductType"></label>
+        <input asp-for="ProductType" class="form-control" required />
+        <span asp-validation-for="ProductType" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Stock"></label>
+        <input asp-for="Stock" type="number" class="form-control" required />
+        <span asp-validation-for="Stock" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Price"></label>
+        <input asp-for="Price" type="number" step="0.01" class="form-control" required />
+        <span asp-validation-for="Price" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label>Upload Image</label>
+        <input type="file" name="ImageFile" class="form-control" required />
+    </div>
+
+    <button type="submit" class="btn btn-success me-2">Add Product</button>
+    <a asp-action="Products" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

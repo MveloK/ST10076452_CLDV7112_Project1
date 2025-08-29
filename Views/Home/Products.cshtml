@@ -1,0 +1,81 @@
+﻿@model IEnumerable<CLDV7112_Proj1_ST10076452.Models.ProductEntity>
+
+@{
+    ViewData["Title"] = "Products List";
+    var sasToken = "?sp=racwdl&st=2025-08-29T06:35:21Z&se=2025-10-08T14:50:21Z&sv=2024-11-04&sr=c&sig=hQAhenjmkG7SFEZzzghzwNtkr4gixA%2BJi779dThr3ng%3D";
+}
+
+<h2>Products</h2>
+
+<p>
+    <a asp-action="AddProducts" class="btn btn-success">Add New Product</a>
+</p>
+
+<table class="table table-striped table-bordered">
+    <thead class="thead-dark">
+        <tr>
+            <th>Product ID</th>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Stock</th>
+            <th>Price</th>
+            <th>Image</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var product in Model)
+        {
+            <tr>
+                <td>@product.RowKey</td>
+                <td>@product.ProductName</td>
+                <td>@product.ProductType</td>
+                <td>
+                    @if (product.Stock < 5)
+                    {
+                        <span class="text-danger fw-bold">
+                            <i class="fas fa-exclamation-triangle"></i> Low (@product.Stock)
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="text-success fw-bold">
+                            <i class="fas fa-check-circle"></i> In Stock (@product.Stock)
+                        </span>
+                    }
+                </td>
+                <td>@product.Price.ToString("C", System.Globalization.CultureInfo.GetCultureInfo("en-ZA"))</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(product.ImageURL))
+                    {
+                        <img src="@(product.ImageURL + sasToken)" width="100"
+                             onerror="this.onerror=null;this.src='/images/fallback.jpg';" />
+                    }
+                    else
+                    {
+                        <span>No Image</span>
+                    }
+                </td>
+                <td>
+                    <a asp-action="EditProducts" asp-route-partitionKey="@product.PartitionKey" asp-route-rowKey="@product.RowKey" class="btn btn-primary btn-sm">Edit</a>
+                    <form asp-action="DeleteProduct" method="post" class="d-inline">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="partitionKey" value="@product.PartitionKey" />
+                        <input type="hidden" name="rowKey" value="@product.RowKey" />
+                        <button type="submit" class="btn btn-danger btn-sm ms-2"
+                                onclick="return confirm('Are you sure you want to delete this product?');">
+                            Delete
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div class="alert alert-info mt-3">
+    <strong>Note:</strong> Product images are served directly from Azure Blob Storage.
+    Stock alerts are shown if quantity is below 5.
+</div>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet" />
